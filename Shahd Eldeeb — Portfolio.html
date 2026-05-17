@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<!-- saved from url=(0092)file:///D:/%D8%A8%D9%88%D8%B1%D8%AA%D9%81%D9%88%D9%84%D9%8A%D9%88/shahd-portfolio%20(1).html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shahd Eldeeb — Portfolio</title>
+<link href="./Shahd Eldeeb — Portfolio_files/css2" rel="stylesheet">
+<style>
+:root{
+  --bg:#080808;--bg2:#0F0F0E;--bg3:#161614;
+  --gold:#C8A96A;--gold2:#E2C98A;--gold3:#A07840;
+  --cream:#F0EAE0;--muted:#6A6660;--sub:#9A9490;
+  --border:rgba(200,169,106,0.14);--glow:rgba(200,169,106,0.18);
+  --line:rgba(200,169,106,0.22);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--cream);font-family:'Outfit',sans-serif;font-weight:300;overflow-x:hidden;cursor:none}
+
+/* CURSOR */
+#cur{width:8px;height:8px;background:var(--gold);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%)}
+#cur-r{width:32px;height:32px;border:1px solid rgba(200,169,106,.45);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transform:translate(-50%,-50%)}
+
+/* SCROLL PROGRESS */
+#spb{position:fixed;top:0;left:0;height:1px;background:linear-gradient(90deg,var(--gold3),var(--gold),var(--gold2));z-index:1000;width:0}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:22px 64px;backdrop-filter:blur(24px);background:rgba(8,8,8,.75);border-bottom:1px solid var(--border);transition:padding .3s}
+.nlogo{font-family:'Cormorant Garamond',serif;font-size:22px;letter-spacing:3px;color:var(--gold);font-weight:600}
+.nlinks{display:flex;gap:38px;list-style:none}
+.nlinks a{text-decoration:none;color:var(--sub);font-size:11px;letter-spacing:2.5px;text-transform:uppercase;transition:color .3s;position:relative}
+.nlinks a::after{content:'';position:absolute;bottom:-5px;left:0;width:0;height:1px;background:var(--gold);transition:width .35s}
+.nlinks a:hover{color:var(--gold)}
+.nlinks a:hover::after{width:100%}
+
+/* HERO */
+#hero{min-height:100vh;display:grid;grid-template-columns:1fr 420px;align-items:center;padding:120px 64px 80px;position:relative;overflow:hidden}
+.hero-radial{position:absolute;inset:0;background:radial-gradient(ellipse 55% 70% at 75% 45%,rgba(200,169,106,.07) 0%,transparent 65%),radial-gradient(ellipse 30% 50% at 15% 75%,rgba(160,120,64,.05) 0%,transparent 60%);pointer-events:none}
+.hero-deco{position:absolute;top:0;right:440px;bottom:0;width:1px;background:linear-gradient(to bottom,transparent,var(--line) 30%,var(--line) 70%,transparent)}
+
+/* hero left */
+.hero-left{position:relative;z-index:1}
+.htag{display:inline-flex;align-items:center;gap:10px;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:32px;opacity:0;animation:fup .8s .15s forwards}
+.htag::before{content:'';width:28px;height:1px;background:var(--gold)}
+h1.hname{font-family:'Cormorant Garamond',serif;font-size:clamp(56px,6.5vw,96px);font-weight:700;line-height:.98;color:var(--cream);margin-bottom:24px;opacity:0;animation:fup .9s .3s forwards;letter-spacing:-1px}
+h1.hname span{color:transparent;-webkit-text-stroke:1px var(--gold)}
+.hroles{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--sub);margin-bottom:36px;opacity:0;animation:fup .9s .5s forwards}
+.hroles b{color:var(--gold2);font-weight:400;margin:0 8px}
+.hline{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;color:var(--sub);line-height:1.65;margin-bottom:52px;border-left:1px solid var(--gold3);padding-left:20px;opacity:0;animation:fup .9s .7s forwards}
+.hbtns{display:flex;gap:14px;flex-wrap:wrap;opacity:0;animation:fup .9s .9s forwards}
+.bp{padding:13px 30px;background:var(--gold);color:#080808;font-family:'Outfit',sans-serif;font-size:11px;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;text-decoration:none;border:none;cursor:pointer;transition:background .3s,transform .2s;display:inline-block}
+.bp:hover{background:var(--gold2);transform:translateY(-2px)}
+.bo{padding:13px 30px;background:transparent;color:var(--gold);font-family:'Outfit',sans-serif;font-size:11px;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;text-decoration:none;border:1px solid rgba(200,169,106,.35);cursor:pointer;transition:border-color .3s,color .3s,transform .2s;display:inline-block}
+.bo:hover{border-color:var(--gold);color:var(--gold2);transform:translateY(-2px)}
+
+/* HERO PHOTO */
+.hero-photo-wrap{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;opacity:0;animation:fphoto 1s .6s forwards}
+@keyframes fphoto{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.photo-frame{width:320px;height:400px;position:relative}
+.photo-frame::before,.photo-frame::after{content:'';position:absolute;width:44px;height:44px;border-color:var(--gold);border-style:solid}
+.photo-frame::before{top:-10px;left:-10px;border-width:1px 0 0 1px}
+.photo-frame::after{bottom:-10px;right:-10px;border-width:0 1px 1px 0}
+
+.photo-inner{width:100%;height:100%;background:var(--bg3);border:1px solid var(--border);overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px}
+
+.photo-inner img{width:100%;height:100%;object-fit:cover;object-position: center -80px;;display:block}
+
+
+.ph-svg{opacity:.35}
+.ph-label{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted)}
+.photo-meta{margin-top:22px;text-align:center}
+.photo-name{font-family:'Cormorant Garamond',serif;font-size:16px;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
+.photo-role-tag{font-size:11px;letter-spacing:1.5px;color:var(--sub);margin-top:5px}
+.upload-hint{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(200,169,106,.38);margin-top:10px;cursor:pointer;transition:color .3s}
+.upload-hint:hover{color:var(--gold)}
+
+/* STATS STRIP */
+.stats-strip{background:var(--bg3);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:32px 64px;display:flex;justify-content:space-around;align-items:center}
+.stat-n{font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:700;color:var(--gold);line-height:1;text-align:center}
+.stat-l{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--sub);margin-top:6px;text-align:center}
+
+/* SECTION BASE */
+section{padding:108px 64px}
+.slabel{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:14px;display:flex;align-items:center;gap:14px}
+.slabel::after{content:'';flex:0 0 36px;height:1px;background:var(--gold)}
+h2.stitle{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,4vw,58px);font-weight:700;color:var(--cream);line-height:1.1;margin-bottom:64px}
+h2.stitle em{color:var(--gold);font-style:italic}
+
+/* ABOUT */
+#about{background:var(--bg2)}
+.about-g{display:grid;grid-template-columns:1fr 340px;gap:80px;align-items:start}
+.about-text p{color:var(--sub);line-height:1.95;margin-bottom:22px;font-size:15px}
+.about-text p strong{color:var(--gold2);font-weight:400}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.badge{padding:6px 16px;border:1px solid rgba(200,169,106,.22);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);background:rgba(200,169,106,.07)}
+.qcard{background:rgba(255,255,255,.025);backdrop-filter:blur(20px);border:1px solid var(--border);padding:36px;position:sticky;top:108px}
+.qcard-t{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:28px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.qi{display:flex;align-items:flex-start;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.qi:last-child{border-bottom:none;padding-bottom:0}
+.qi-ico{color:var(--gold);font-size:15px;margin-top:1px;flex-shrink:0}
+.qi-d{font-size:13px;color:var(--sub);line-height:1.5}
+.qi-d strong{display:block;color:var(--cream);font-weight:400;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:3px}
+
+/* EDUCATION */
+#education{background:var(--bg)}
+.edu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px}
+.edu-card{background:rgba(255,255,255,.02);border:1px solid var(--border);padding:36px;position:relative;overflow:hidden;opacity:0;transform:translateY(22px);transition:opacity .5s,transform .5s,border-color .35s}
+.edu-card.vis{opacity:1;transform:translateY(0)}
+.edu-card::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,var(--gold),transparent);opacity:0;transition:opacity .35s}
+.edu-card:hover{border-color:rgba(200,169,106,.32);transform:translateY(-4px) !important}
+.edu-card:hover::after{opacity:1}
+.edu-year{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.edu-inst{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--cream);margin-bottom:6px;line-height:1.25}
+.edu-deg{font-size:13px;color:var(--sub);margin-bottom:18px}
+.edu-pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{padding:4px 12px;background:rgba(200,169,106,.09);border:1px solid rgba(200,169,106,.18);font-size:10px;color:var(--gold2);letter-spacing:.5px}
+
+/* EXPERIENCE */
+#experience{background:var(--bg2)}
+.exp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px}
+.exp-card{background:rgba(255,255,255,.02);border:1px solid var(--border);padding:32px;position:relative;opacity:0;transform:translateY(20px);transition:opacity .5s,transform .5s,border-color .3s}
+.exp-card.vis{opacity:1;transform:translateY(0)}
+.exp-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold3),transparent);opacity:0;transition:opacity .3s}
+.exp-card:hover{border-color:rgba(200,169,106,.3)}
+.exp-card:hover::before{opacity:1}
+.exp-per{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.exp-t{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--cream);margin-bottom:6px;line-height:1.3}
+.exp-co{font-size:12px;color:var(--sub);margin-bottom:16px}
+.exp-type{display:inline-block;padding:3px 10px;border:1px solid rgba(200,169,106,.2);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold2)}
+
+/* CERTIFICATES */
+#certificates{background:var(--bg)}
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+.cert-card{background:rgba(255,255,255,.02);border:1px solid var(--border);padding:22px 20px;cursor:default;opacity:0;transform:scale(.96);transition:opacity .4s,transform .4s,border-color .3s,background .3s}
+.cert-card.vis{opacity:1;transform:scale(1)}
+.cert-card:hover{border-color:rgba(200,169,106,.35);background:rgba(200,169,106,.06);transform:scale(1) translateY(-3px)}
+.cert-iss{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.cert-n{font-size:13px;color:var(--cream);line-height:1.45;font-weight:300}
+
+/* SKILLS */
+#skills{background:var(--bg2)}
+.skills-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:36px}
+.sg-t{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.sl{list-style:none}
+.sl li{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--sub);padding:9px 0;border-bottom:1px solid rgba(255,255,255,.04);transition:color .2s}
+.sl li:last-child{border-bottom:none}
+.sl li::before{content:'';width:3px;height:3px;background:var(--gold);border-radius:50%;flex-shrink:0}
+.sl li:hover{color:var(--cream)}
+
+/* PROJECTS — 3 best */
+#projects{background:var(--bg)}
+.proj-wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.proj-card{background:rgba(255,255,255,.02);border:1px solid var(--border);padding:44px 36px;position:relative;overflow:hidden;opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s,border-color .35s}
+.proj-card.vis{opacity:1;transform:translateY(0)}
+.proj-card:hover{border-color:rgba(200,169,106,.3)}
+.proj-n{position:absolute;top:20px;right:24px;font-family:'Cormorant Garamond',serif;font-size:72px;font-weight:700;color:rgba(200,169,106,.05);line-height:1;pointer-events:none}
+.proj-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0;transition:opacity .4s}
+.proj-card:hover::after{opacity:1}
+.proj-tag{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+.proj-title{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;color:var(--cream);margin-bottom:14px;line-height:1.25}
+.proj-desc{font-size:14px;color:var(--sub);line-height:1.8}
+
+/* SERVICES */
+#services{background:var(--bg2)}
+.serv-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px}
+.serv-card{padding:30px 22px;border:1px solid var(--border);text-align:center;transition:background .3s,border-color .3s,transform .3s;cursor:default}
+.serv-card:hover{background:rgba(200,169,106,.07);border-color:rgba(200,169,106,.3);transform:translateY(-4px)}
+.serv-ico{font-size:26px;margin-bottom:14px}
+.serv-name{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--cream);font-weight:400}
+
+/* CONTACT */
+#contact{background:var(--bg)}
+.con-wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px}
+.con-h{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:var(--cream);margin-bottom:36px;line-height:1.35}
+.ci{display:flex;align-items:center;gap:16px;margin-bottom:22px;padding-bottom:22px;border-bottom:1px solid rgba(255,255,255,.05)}
+.ci:last-child{border-bottom:none}
+.ci-ico{width:42px;height:42px;border:1px solid rgba(200,169,106,.28);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:16px;flex-shrink:0}
+.ci-t{font-size:14px;color:var(--sub)}
+.ci-t strong{display:block;color:var(--cream);font-weight:400;font-size:10px;letter-spacing:2px;text-transform:uppercase;margin-bottom:3px}
+.cf input,.cf textarea{width:100%;background:rgba(255,255,255,.025);border:1px solid rgba(200,169,106,.15);padding:13px 16px;color:var(--cream);font-family:'Outfit',sans-serif;font-size:14px;margin-bottom:14px;outline:none;resize:none;transition:border-color .3s}
+.cf input::placeholder,.cf textarea::placeholder{color:var(--muted)}
+.cf input:focus,.cf textarea:focus{border-color:rgba(200,169,106,.5)}
+.cf textarea{height:114px}
+
+/* FOOTER */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:64px;text-align:center}
+.ft-name{font-family:'Cormorant Garamond',serif;font-size:36px;color:var(--gold);margin-bottom:14px;letter-spacing:2px}
+.ft-q{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;color:var(--muted);max-width:520px;margin:0 auto 36px;line-height:1.75}
+.ft-links{display:flex;justify-content:center;gap:36px;list-style:none}
+.ft-links a{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .3s}
+.ft-links a:hover{color:var(--gold)}
+.ft-copy{margin-top:40px;font-size:10px;color:rgba(106,102,96,.5);letter-spacing:1px}
+
+/* ANIMATIONS */
+@keyframes fup{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  nav{padding:14px 24px}.nlinks{display:none}
+  #hero{grid-template-columns:1fr;padding:100px 24px 60px;gap:48px}
+  .hero-deco{display:none}
+  .hero-photo-wrap{order:-1}
+  .photo-frame{width:200px;height:240px}
+  section{padding:80px 24px}
+  .about-g{grid-template-columns:1fr;gap:48px}.qcard{position:static}
+  .proj-wrap{grid-template-columns:1fr}
+  .con-wrap{grid-template-columns:1fr;gap:48px}
+  footer{padding:48px 24px}
+  .stats-strip{padding:28px 24px}
+}
+</style>
+</head>
+<body>
+
+<div id="cur" style="left: 761px; top: 267px;"></div>
+<div id="cur-r" style="left: 761px; top: 267px;"></div>
+<div id="spb" style="width: 0%;"></div>
+
+<!-- NAV -->
+<nav id="nav" style="padding: 22px 64px;">
+  <div class="nlogo">SE.</div>
+  <ul class="nlinks">
+    <li><a href="file:///D:/%D8%A8%D9%88%D8%B1%D8%AA%D9%81%D9%88%D9%84%D9%8A%D9%88/shahd-portfolio%20(1).html#about">About</a></li>
+    <li><a href="file:///D:/%D8%A8%D9%88%D8%B1%D8%AA%D9%81%D9%88%D9%84%D9%8A%D9%88/shahd-portfolio%20(1).html#education">Education</a></li>
+    <li><a href="file:///D:/%D8%A8%D9%88%D8%B1%D8%AA%D9%81%D9%88%D9%84%D9%8A%D9%88/shahd-portfolio%20(1).html#experience">Experience</a></li>
+    <li><a href="file:///D:/%D8%A8%D9%88%D8%B1%D8%AA%D9%81%D9%88%D9%84%D9%8A%D9%88/shahd-portfolio%20(1).html#certificates">Certificates</a></li>
+    <li><a href="file:///D:/%D8%A8%D9%88%D8%B1%D8%AA%D9%81%D9%88%D9%84%D9%8A%D9%88/shahd-portfolio%20(1).html#skills">Skills</a></li>
+    <li><a href="file:///D:/%D8%A8%D9%88%D8%B1%D8%AA%D9%81%D9%88%D9%84%D9%8A%D9%88/shahd-portfolio%20(1).html#projects">Projects</a></li>
+    <li><a href="file:///D:/%D8%A8%D9%88%D8%B1%D8%AA%D9%81%D9%88%D9%84%D9%8A%D9%88/shahd-portfolio%20(1).html#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-radial"></div>
+  <div class="hero-deco"></div>
+
+  <div class="hero-left">
+    <div class="htag">Portfolio 2025</div>
+    <h1 class="hname">Shahd<br><span>Eldeeb</span></h1>
+    <div class="hroles">Software Engineer<b>·</b>Data Analyst<b>·</b>Flutter Dev</div>
+    <p class="hline">Turning Data Into Insights &amp;<br>Ideas Into Digital Experiences.</p>
+    <div class="hbtns">
+      <a href="file:///D:/%D8%A8%D9%88%D8%B1%D8%AA%D9%81%D9%88%D9%84%D9%8A%D9%88/shahd-portfolio%20(1).html#contact" class="bp">Contact Me</a>
+      <a href="file:///D:/%D8%A8%D9%88%D8%B1%D8%AA%D9%81%D9%88%D9%84%D9%8A%D9%88/shahd-portfolio%20(1).html#projects" class="bo">View Projects</a>
+      <a href="https://linkedin.com/" target="_blank" class="bo">LinkedIn ↗</a>
+    </div>
+  </div>
+
+  <!-- PHOTO SLOT -->
+  <div class="hero-photo-wrap">
+    <div class="photo-frame">
+      <div class="photo-inner" id="photoBox"><img src="didi.jpeg" alt="Shahd Eldeeb"></div>
+      <input type="file" id="photoInput" accept="image/*" style="display:none">
+    </div>
+    <div class="photo-meta">
+      <div class="photo-name">Shahd Amr Eldeeb</div>
+      <div class="photo-role-tag">Software Engineer · AlRyada University</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<div class="stats-strip">
+  <div><div class="stat-n">10+</div><div class="stat-l">Certifications</div></div>
+  <div><div class="stat-n">4</div><div class="stat-l">Internships</div></div>
+  <div><div class="stat-n">3+</div><div class="stat-l">Projects</div></div>
+  <div><div class="stat-n">2026</div><div class="stat-l">Currently Active</div></div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="slabel">01 — About</div>
+  <h2 class="stitle">Who I <em>Am</em></h2>
+  <div class="about-g">
+    <div class="about-text">
+      <p>I'm a <strong>Computer Science and Artificial Intelligence</strong> student passionate about transforming ideas into smart digital experiences through software engineering, mobile applications, and data analytics.</p>
+      <p>With hands-on experience from <strong>NTI, DEPI,</strong> and <strong>Samsung Innovation Campus</strong>, I specialize in Power BI, SQL, Python, Java, C++, and Flutter — while continuously exploring AI, Cybersecurity, and IoT technologies.</p>
+      <p>Beyond technology, I believe in <strong>leadership, creativity, and communication</strong>. As an IEEE member and Assistant Secretary of the Cultural Committee at AlRyada University, I combine technical expertise with teamwork to create impactful, human-centered solutions.</p>
+      <div class="badges">
+        <span class="badge">IEEE Member</span>
+        <span class="badge">Cultural Committee</span>
+        <span class="badge">Leadership</span>
+        <span class="badge">Open to Work</span>
+      </div>
+    </div>
+    <div class="qcard">
+      <div class="qcard-t">Quick Info</div>
+      <div class="qi"><div class="qi-ico">🎓</div><div class="qi-d"><strong>University</strong>AlRyada — CS &amp; AI (2024–2028)</div></div>
+      <div class="qi"><div class="qi-ico">💼</div><div class="qi-d"><strong>Current Role</strong>Mobile App Developer @ NTI</div></div>
+      <div class="qi"><div class="qi-ico">📍</div><div class="qi-d"><strong>Location</strong>Egypt — Open to Remote</div></div>
+      <div class="qi"><div class="qi-ico">⚡</div><div class="qi-d"><strong>Specialties</strong>Power BI · Flutter · Python · SQL</div></div>
+      <div class="qi"><div class="qi-ico">🌐</div><div class="qi-d"><strong>Languages</strong>Arabic (Native) · English (Professional)</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="slabel">02 — Education</div>
+  <h2 class="stitle">Academic <em>Background</em></h2>
+  <div class="edu-grid">
+    <div class="edu-card vis">
+      <div class="edu-year">2024 — 2028</div>
+      <div class="edu-inst">AlRyada University</div>
+      <div class="edu-deg">Bachelor of Computer Science &amp; Artificial Intelligence</div>
+      <div class="edu-pills"><span class="pill">IEEE Member</span><span class="pill">Cultural Committee Sec.</span><span class="pill">Orientation Day</span></div>
+    </div>
+    <div class="edu-card vis">
+      <div class="edu-year">2025 · Intensive</div>
+      <div class="edu-inst">DEPI — Digital Egypt</div>
+      <div class="edu-deg">Data Analyst Specialist Program</div>
+      <div class="edu-pills"><span class="pill">Power BI</span><span class="pill">SQL</span><span class="pill">Data Visualization</span><span class="pill">Business English</span></div>
+    </div>
+    <div class="edu-card vis">
+      <div class="edu-year">2025</div>
+      <div class="edu-inst">Samsung Innovation Campus</div>
+      <div class="edu-deg">Computer Programming Track</div>
+      <div class="edu-pills"><span class="pill">Python</span><span class="pill">OOP</span><span class="pill">Problem Solving</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="slabel">03 — Experience</div>
+  <h2 class="stitle">Work <em>Experience</em></h2>
+  <div class="exp-grid">
+    <div class="exp-card vis">
+      <div class="exp-per">Mar 2026 — Present</div>
+      <div class="exp-t">Mobile Application Developer</div>
+      <div class="exp-co">National Telecommunication Institute (NTI)</div>
+      <div class="exp-type">On-site</div>
+    </div>
+    <div class="exp-card vis">
+      <div class="exp-per">Nov 2025 — Jan 2026</div>
+      <div class="exp-t">Freelance Intern</div>
+      <div class="exp-co">ITIDA Gigs</div>
+      <div class="exp-type">Hybrid</div>
+    </div>
+    <div class="exp-card vis">
+      <div class="exp-per">Jun 2025 — Dec 2025</div>
+      <div class="exp-t">Data Analyst Specialist</div>
+      <div class="exp-co">Digital Egypt Pioneers Initiative (DEPI)</div>
+      <div class="exp-type">Remote</div>
+    </div>
+    <div class="exp-card vis">
+      <div class="exp-per">Aug 2025 — Oct 2025</div>
+      <div class="exp-t">Computer Programmer</div>
+      <div class="exp-co">Samsung Innovation Campus</div>
+      <div class="exp-type">Hybrid</div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATES -->
+<section id="certificates">
+  <div class="slabel">04 — Certificates</div>
+  <h2 class="stitle">Licenses &amp; <em>Certifications</em></h2>
+  <div class="cert-grid">
+    <div class="cert-card vis"><div class="cert-iss">Cisco</div><div class="cert-n">CCST Cybersecurity — Certified Support Technician</div></div>
+    <div class="cert-card vis"><div class="cert-iss">Google</div><div class="cert-n">Boost Your Productivity With AI</div></div>
+    <div class="cert-card vis"><div class="cert-iss">Google</div><div class="cert-n">Fundamentals of Digital Marketing</div></div>
+    <div class="cert-card vis"><div class="cert-iss">DEPI</div><div class="cert-n">Data Analytics — Microsoft Power BI Specialist</div></div>
+    <div class="cert-card vis"><div class="cert-iss">Samsung Electronics</div><div class="cert-n">CP — Coding and Programming Certification</div></div>
+    <div class="cert-card vis"><div class="cert-iss">Cisco</div><div class="cert-n">Introduction to IoT and Digital Transformation</div></div>
+    <div class="cert-card vis"><div class="cert-iss">Cisco</div><div class="cert-n">Introduction to Modern AI</div></div>
+    <div class="cert-card vis"><div class="cert-iss">Edraak</div><div class="cert-n">Introduction to Python Programming</div></div>
+    <div class="cert-card vis"><div class="cert-iss">ITIDA Gigs</div><div class="cert-n">Freelance Training Program</div></div>
+    <div class="cert-card vis"><div class="cert-iss">DEPI</div><div class="cert-n">Business English Track</div></div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="slabel">05 — Skills</div>
+  <h2 class="stitle">Tools &amp; <em>Expertise</em></h2>
+  <div class="skills-g">
+    <div><div class="sg-t">Programming</div><ul class="sl"><li>Python</li><li>Java</li><li>C++</li><li>SQL</li><li>OOP Principles</li></ul></div>
+    <div><div class="sg-t">Data Analytics</div><ul class="sl"><li>Power BI</li><li>Microsoft Excel</li><li>Data Visualization</li><li>Dashboard Design</li><li>Business Insights</li></ul></div>
+    <div><div class="sg-t">Mobile Dev</div><ul class="sl"><li>Flutter</li><li>Dart</li><li>UI/UX Basics</li><li>Cross-Platform Apps</li></ul></div>
+    <div><div class="sg-t">Technologies</div><ul class="sl"><li>Cybersecurity (Cisco)</li><li>IoT &amp; Digital Transformation</li><li>AI Fundamentals</li><li>Digital Marketing</li></ul></div>
+    <div><div class="sg-t">Soft Skills</div><ul class="sl"><li>Leadership</li><li>Teamwork</li><li>Communication</li><li>Presentation</li><li>Problem Solving</li></ul></div>
+  </div>
+</section>
+
+<!-- PROJECTS — BEST 3 -->
+<section id="projects">
+  <div class="slabel">06 — Projects</div>
+  <h2 class="stitle">Best <em>Work</em></h2>
+  <div class="proj-wrap">
+    <div class="proj-card vis">
+      <div class="proj-n">01</div>
+      <div class="proj-tag">Power BI · Data Analytics</div>
+      <div class="proj-title">Superstore Sales Dashboard</div>
+      <div class="proj-desc">Interactive Power BI dashboard analyzing sales performance, profit margins, and customer behavior trends across multiple regions — delivering executive-ready visual insights.</div>
+    </div>
+    <div class="proj-card vis">
+      <div class="proj-n">02</div>
+      <div class="proj-tag">Python · OOP</div>
+      <div class="proj-title">Bank Management System</div>
+      <div class="proj-desc">A Python-based banking simulation built on solid OOP principles — encapsulation, inheritance, polymorphism — supporting account creation, deposits, withdrawals, and transaction tracking.</div>
+    </div>
+    <div class="proj-card vis">
+      <div class="proj-n">03</div>
+      <div class="proj-tag">C++ · Systems</div>
+      <div class="proj-title">Hospital Management System</div>
+      <div class="proj-desc">A console-based C++ system managing hospital operations: patient registration, doctor scheduling, department records, and appointment tracking — designed for clarity and efficiency.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="slabel">07 — Services</div>
+  <h2 class="stitle">What I <em>Offer</em></h2>
+  <div class="serv-g">
+    <div class="serv-card"><div class="serv-ico">📊</div><div class="serv-name">Power BI Reports</div></div>
+    <div class="serv-card"><div class="serv-ico">🧹</div><div class="serv-name">Data Cleaning</div></div>
+    <div class="serv-card"><div class="serv-ico">📱</div><div class="serv-name">Mobile App Dev</div></div>
+    <div class="serv-card"><div class="serv-ico">🗄️</div><div class="serv-name">SQL Querying</div></div>
+    <div class="serv-card"><div class="serv-ico">📈</div><div class="serv-name">Dashboard Design</div></div>
+    <div class="serv-card"><div class="serv-ico">🔍</div><div class="serv-name">Business Insights</div></div>
+    <div class="serv-card"><div class="serv-ico">🎨</div><div class="serv-name">Data Visualization</div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="slabel">08 — Contact</div>
+  <h2 class="stitle">Get In <em>Touch</em></h2>
+  <div class="con-wrap">
+    <div>
+      <p class="con-h">Let's build something meaningful together.</p>
+      <div class="ci"><div class="ci-ico">✉</div><div class="ci-t"><strong>Email</strong>shahd.eldeeb@email.com</div></div>
+      <div class="ci"><div class="ci-ico">💼</div><div class="ci-t"><strong>LinkedIn</strong>linkedin.com/in/shahdeldeeb</div></div>
+      <div class="ci"><div class="ci-ico">📍</div><div class="ci-t"><strong>Location</strong>Egypt — Open to Remote</div></div>
+      <div class="ci"><div class="ci-ico">🕐</div><div class="ci-t"><strong>Availability</strong>Open to Internships &amp; Freelance</div></div>
+    </div>
+    <div class="cf">
+      <input type="text" placeholder="Your Name">
+      <input type="email" placeholder="Your Email">
+      <input type="text" placeholder="Subject">
+      <textarea placeholder="Your Message"></textarea>
+      <button class="bp" style="width:100%;border:none;cursor:pointer">Send Message</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-name">Shahd Eldeeb</div>
+  <p class="ft-q">"Technology becomes powerful when it connects people, ideas, and impact."</p>
+  <ul class="ft-links">
+    <li><a href="file:///D:/%D8%A8%D9%88%D8%B1%D8%AA%D9%81%D9%88%D9%84%D9%8A%D9%88/shahd-portfolio%20(1).html#hero">Top</a></li>
+    <li><a href="file:///D:/%D8%A8%D9%88%D8%B1%D8%AA%D9%81%D9%88%D9%84%D9%8A%D9%88/shahd-portfolio%20(1).html#projects">Projects</a></li>
+    <li><a href="file:///D:/%D8%A8%D9%88%D8%B1%D8%AA%D9%81%D9%88%D9%84%D9%8A%D9%88/shahd-portfolio%20(1).html#certificates">Certificates</a></li>
+    <li><a href="file:///D:/%D8%A8%D9%88%D8%B1%D8%AA%D9%81%D9%88%D9%84%D9%8A%D9%88/shahd-portfolio%20(1).html#contact">Contact</a></li>
+  </ul>
+  <p class="ft-copy">© 2025 Shahd Amr Eldeeb — All rights reserved.</p>
+</footer>
+
+<script>
+/* Cursor */
+const cur=document.getElementById('cur'),cr=document.getElementById('cur-r');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+(function tick(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;cr.style.left=rx+'px';cr.style.top=ry+'px';requestAnimationFrame(tick)})();
+
+/* Scroll progress + nav shrink */
+const sp=document.getElementById('spb'),nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>{
+  sp.style.width=(window.scrollY/(document.body.scrollHeight-window.innerHeight)*100)+'%';
+  nav.style.padding=window.scrollY>60?'12px 64px':'22px 64px';
+});
+
+/* Scroll reveal */
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('vis'),i*90);obs.unobserve(e.target)}});
+},{threshold:.1});
+document.querySelectorAll('.edu-card,.exp-card,.cert-card,.proj-card').forEach(el=>obs.observe(el));
+
+/* Photo upload */
+document.getElementById('photoInput').addEventListener('change',function(){
+  const file=this.files[0];
+  if(!file)return;
+  const url=URL.createObjectURL(file);
+  document.getElementById('photoBox').innerHTML='<img src="'+url+'" alt="Shahd Eldeeb">';
+  const h=document.getElementById('uploadHint');
+  h.textContent='✓ Photo uploaded';
+  h.style.color='var(--gold)';
+  h.style.cursor='default';
+  h.onclick=null;
+});
+</script>
+
+
+</body></html>
